@@ -1,8 +1,23 @@
 import { motion } from 'framer-motion'
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import ChromaGrid, { type ChromaItem } from '../components/ChromaGrid'
 import TiltedCard from '../components/TiltedCard'
 import BaseLayout from '../layouts/BaseLayout'
+
+// Plan type definition
+export type PlanData = {
+  name: string
+  price: string
+  originalPrice?: string
+  discountedPrice?: string
+  discount?: string
+  subtitle: string
+  description: string
+  features: string[]
+  engagementModel: string[]
+  highlighted?: boolean
+}
 
 const primaryButtonStyles =
   'rounded-md bg-[#0f4c5c] px-4 py-2 text-sm font-semibold text-white! shadow-sm transition hover:bg-[#0c3c49]'
@@ -42,6 +57,8 @@ const spotlightItems: ChromaItem[] = [
 ]
 
 function Hero() {
+  const navigate = useNavigate()
+
   return (
     <motion.section
       variants={fadeUp}
@@ -67,12 +84,18 @@ function Hero() {
             We work with professors, researchers, and academic leaders to build calm, credible online profiles that reflect scholarship with clarity and respect.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <a href="/consultation" className={primaryButtonStyles}>
+            <button 
+              onClick={() => navigate('/consultation')} 
+              className={primaryButtonStyles}
+            >
               Request a Consultation
-            </a>
-            <a href="/sample-profile" className={secondaryButtonStyles}>
+            </button>
+            <button 
+              onClick={() => navigate('/sample-profile')} 
+              className={secondaryButtonStyles}
+            >
               View Sample Profiles
-            </a>
+            </button>
           </div>
         </div>
         <div className="rounded-xl border border-[#e5e7eb] bg-white p-6 shadow-sm">
@@ -94,6 +117,7 @@ function Hero() {
               showMobileWarning={false}
               showTooltip={true}
               displayOverlayContent={false}
+              onClick={() => navigate('/sample-profile')}
             />
           </div>
         </div>
@@ -165,7 +189,9 @@ function WhySection() {
 
 function SpotlightSection() {
   return (
-    <motion.section      id="plans"      variants={fadeUp}
+    <motion.section
+      id="spotlight"
+      variants={fadeUp}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: '-10% 0px' }}
@@ -197,9 +223,10 @@ function SpotlightSection() {
 }
 
 function PlansSection() {
-  const [selectedPlan, setSelectedPlan] = useState<string | null>(null)
+  const navigate = useNavigate()
+  const [selectedPlan, setSelectedPlan] = useState<PlanData | null>(null)
 
-  const plans = [
+  const plans: PlanData[] = [
     {
       name: 'Scholarly Profile',
       price: '₹6,999',
@@ -340,7 +367,7 @@ function PlansSection() {
               {/* Buttons */}
               <div className="mt-auto">
                 <button 
-                  onClick={() => setSelectedPlan(plan.name)}
+                  onClick={() => setSelectedPlan(plan as PlanData)}
                   className="w-full bg-[#1e3a5f] text-white font-semibold py-3 px-4 rounded-sm hover:bg-[#162b45] transition-colors"
                 >
                   Explore This Plan
@@ -365,7 +392,7 @@ function PlansSection() {
             className="bg-white rounded-lg shadow-2xl p-8 max-w-md mx-4 w-full"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="text-2xl font-bold serif text-[#1e3a5f] mb-2">{selectedPlan}</h3>
+            <h3 className="text-2xl font-bold serif text-[#1e3a5f] mb-2">{selectedPlan.name}</h3>
             <div className="h-1 w-12 bg-amber-600 mb-6"></div>
             <p className="text-slate-700 mb-8">
               What would you like to do next?
@@ -379,12 +406,16 @@ function PlansSection() {
             Book Consultation
             </a>
 
-              <a
-                href="/payment/advance"
+              <button
+                onClick={() => {
+                  // Pass plan data via state
+                  navigate('/payment/advance', { state: { selectedPlan } })
+                  setSelectedPlan(null)
+                }}
                 className="block w-full border-2 border-[#1e3a5f] bg-white text-[#1e3a5f] font-semibold py-3 px-4 rounded-sm hover:bg-slate-50 transition-colors text-center"
               >
                 Proceed to Payment
-              </a>
+              </button>
             </div>
 
             <button
@@ -422,7 +453,7 @@ function ConsultationTeaser() {
             <a className={primaryButtonStyles} href="mailto:contact@scholarsprofile.in">
               Email: contact@scholarsprofile.in
             </a>
-            <a className={secondaryButtonStyles} href="https://wa.me/919999999999" target="_blank" rel="noreferrer">
+            <a className={secondaryButtonStyles} href="https://wa.me/918882453059" target="_blank" rel="noreferrer">
               WhatsApp Consultation
             </a>
           </div>

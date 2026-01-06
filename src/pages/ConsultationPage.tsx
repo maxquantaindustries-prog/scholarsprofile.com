@@ -87,7 +87,7 @@ export default function ConsultationPage() {
                 <h4 className="text-xl font-bold serif text-[#1e3a5f] mb-3">Instant Connection</h4>
                 <p className="text-slate-700 mb-4">You may reach out via WhatsApp for immediate brief queries:</p>
                 <a
-                  href="https://wa.me/919999999999"
+                  href="https://wa.me/918882453059"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-3 bg-[#25D366] text-white px-6 py-3 hover:bg-[#128C7E] transition-colors font-semibold rounded-sm shadow-sm"

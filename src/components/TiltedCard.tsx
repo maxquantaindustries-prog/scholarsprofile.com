@@ -16,6 +16,7 @@ type TiltedCardProps = {
   showTooltip?: boolean
   overlayContent?: ReactNode
   displayOverlayContent?: boolean
+  onClick?: () => void
 }
 
 const springValues: SpringOptions = {
@@ -38,6 +39,7 @@ export default function TiltedCard({
   showTooltip = true,
   overlayContent = null,
   displayOverlayContent = false,
+  onClick,
 }: TiltedCardProps) {
   const ref = useRef<HTMLElement>(null)
   const x = useMotionValue(0)
@@ -86,10 +88,11 @@ export default function TiltedCard({
     <figure
       ref={ref}
       className="relative flex h-full w-full flex-col items-center justify-center perspective-[900px]"
-      style={{ height: containerHeight, width: containerWidth }}
+      style={{ height: containerHeight, width: containerWidth, cursor: onClick ? 'pointer' : 'default' }}
       onMouseMove={handleMouse}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
+      onClick={onClick}
     >
       {showMobileWarning && (
         <div className="absolute top-3 block text-center text-sm sm:hidden">

@@ -1,0 +1,71 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Allow anyone to create user details (for payment form)
+    // Admins can read, update, and delete
+    match /userDetails/{document=**} {
+      allow create: if true; // Allow unauthenticated users to submit
+      allow read: if true;   // Allow admins to read all documents (in real app, check admin flag)
+      allow update: if true; // Allow admins to update
+      allow delete: if true; // Allow admins to delete
+    }
+
+    // Payments collection for tracking
+    match /payments/{document=**} {
+      allow create: if true;  // Allow users to create payment records
+      allow read: if true;    // Allow admins to read
+      allow update: if true;  // Allow admins to update
+      allow delete: if true;  // Allow admins to delete
+    }
+
+    // Consultations collection
+    match /consultations/{document=**} {
+      allow create: if true;
+      allow read: if true;
+      allow update: if true;
+      allow delete: if true;
+    }
+
+    // Deny all other access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+
+/*
+UPDATED FIRESTORE RULES EXPLANATION:
+
+1. userDetails Collection:
+   - CREATE: Allowed for anyone (unauthenticated - users filling form)
+   - READ: Allowed (admin dashboard needs to read all projects)
+   - UPDATE: Allowed (admin can edit project phases, dates, amounts)
+   - DELETE: Allowed (admin can delete incorrect records)
+
+2. payments Collection:
+   - CREATE: Allowed for users
+   - READ: Allowed for admin viewing
+   - UPDATE: Allowed for admin fixing payment issues
+   - DELETE: Allowed for admin cleanup
+
+3. consultations Collection:
+   - Full CRUD access for admin management
+
+SECURITY NOTE:
+In PRODUCTION, you should add authentication checks:
+- Check if user is admin before allowing update/delete
+- Use custom claims to validate admin status
+- Restrict read operations to user's own data except for admin
+
+CURRENT STATUS: 
+✅ Fully permissive for development/testing
+⚠️ Update to production rules before going live
+
+NEXT STEPS:
+1. Go to Firebase Console → Firestore Database
+2. Click "Rules" tab
+3. Replace existing rules with the rules above
+4. Click "Publish"
+*/
+
